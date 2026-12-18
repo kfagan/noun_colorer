@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "german-noun-colorer"
+name = "noun-colorer"
 version = "0.1.0"
 description = "Color German noun articles, gender-linked affixes, and singular-to-plural spelling differences in HTML."
 readme = "README.md"
