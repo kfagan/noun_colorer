@@ -1,5 +1,8 @@
 import math
 import pandas as pd
+import pytest
+from german_noun_colorer import color_word
+
 
 from german_noun_colorer import (
     ARTICLE_COLOR_MAP,
@@ -53,3 +56,24 @@ def test_smoke_dataframe_and_csv_roundtrip(tmp_path):
     reloaded = pd.read_csv(output_csv)
     assert {"colored_article", "colored_german", "colored_plural"} <= set(reloaded.columns)
     assert len(reloaded) == 3
+
+
+@pytest.mark.parametrize(
+    "word,article",
+    [
+        # Starts with neuter "Ge-", but noun is masculine or feminine
+        ("Gedanke", "der"),
+        ("Gefahr", "die"),
+        # Ends with masculine "-er", but noun is feminine or neuter
+        ("Mutter", "die"),
+        ("Fenster", "das"),
+        # Ends with feminine "-e", but noun is masculine
+        ("Name", "der"),
+        # Ends with neuter "-en", but noun is masculine
+        ("Garten", "der"),
+    ],
+)
+def test_no_mismatched_affix_coloring(word, article):
+    result = color_word(word, article)
+    assert result == word
+    assert "<span" not in result

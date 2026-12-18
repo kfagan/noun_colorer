@@ -11,9 +11,18 @@ ARTICLE_COLOR_MAP: dict[str, str] = {
     "das": NEUT_COLOR,
 }
 
-MASC_ENDING_RULES = ["er", "ist", "ling", "ent", "ig", "or", "ismus", "pf", "f"]
-FEM_ENDING_RULES = ["ei", "ie", "heit", "keit", "schaft", "ung", "ion", "tät", "ur", "ik", "a", "e"]
-NEUT_ENDING_RULES = ["lein", "chen", "en"]
+MASC_ENDING_RULES = [
+    "ismus", "iker", "loge", "ling", "ent", "ant", "ast", "är", "eur",
+    "ich", "ig", "nom", "ist", "or", "er", "pf", "f", "us", "s",
+]
+FEM_ENDING_RULES = [
+    "schaft", "keit", "heit", "isse", "ette", "tion", "sion", "ung",
+    "tät", "anz", "enz", "ade", "age", "äne", "ive", "sis", "üre", "uze",
+    "ei", "ie", "ik", "in", "ur", "a", "e",
+]
+NEUT_ENDING_RULES = [
+    "chen", "lein", "ment", "tum", "nis", "tel", "um", "ma", "en", "o",
+]
 NEUT_BEGINNING_RULES = ["Ge"]
 
 
